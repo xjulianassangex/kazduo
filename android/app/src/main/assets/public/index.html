@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="kazDUO — Платформа изучения казахского языка">
+  <meta name="theme-color" content="#58CC02">
+  <title>kazDUO — Учи казахский</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== TOP NAV ===================== -->
+  <nav class="top-nav" id="top-nav" style="display:none">
+    <div class="nav-logo" id="nav-logo">kaz<span>DUO</span></div>
+    <div class="nav-stats">
+      <div class="nav-stat streak" title="Серия дней">
+        <span class="icon">🔥</span>
+        <span id="nav-streak">0</span>
+      </div>
+      <div class="nav-stat hearts" title="Жизни">
+        <span class="icon">❤️</span>
+        <span id="nav-hearts">5</span>
+      </div>
+      <div class="nav-stat xp" title="Опыт">
+        <span class="icon">⭐</span>
+        <span id="nav-xp">0</span>
+      </div>
+      <div class="nav-stat gems" title="Самоцветы">
+        <span class="icon">💎</span>
+        <span id="nav-gems">100</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== WELCOME SCREEN ===================== -->
+  <div class="screen" id="screen-welcome"></div>
+
+  <!-- ===================== HOME SCREEN ===================== -->
+  <div class="screen" id="screen-home">
+    <div class="main-content" id="home-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LEARN SCREEN ===================== -->
+  <div class="screen" id="screen-learn">
+    <div class="main-content" id="learn-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== VOCABULARY SCREEN ===================== -->
+  <div class="screen" id="screen-vocabulary">
+    <div class="main-content" id="vocabulary-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== PROFILE SCREEN ===================== -->
+  <div class="screen" id="screen-profile">
+    <div class="main-content" id="profile-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LEADERBOARD SCREEN ===================== -->
+  <div class="screen" id="screen-leaderboard">
+    <div class="main-content" id="leaderboard-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== STATISTICS SCREEN ===================== -->
+  <div class="screen" id="screen-statistics">
+    <div class="main-content" id="statistics-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== CREATOR SCREEN ===================== -->
+  <div class="screen" id="screen-creator">
+    <div class="main-content" id="creator-content">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LESSON SCREEN ===================== -->
+  <div class="screen" id="screen-lesson" style="flex-direction:column">
+    <!-- Lesson content rendered dynamically -->
+  </div>
+
+  <!-- ===================== BOTTOM NAV ===================== -->
+  <nav class="bottom-nav" id="bottom-nav" style="display:none">
+    <button class="bottom-nav-item" data-screen="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Главная</span>
+    </button>
+    <button class="bottom-nav-item" data-screen="learn">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Учиться</span>
+    </button>
+    <button class="bottom-nav-item" data-screen="vocabulary">
+      <span class="nav-icon">🔤</span>
+      <span class="nav-label">Словарь</span>
+    </button>
+    <button class="bottom-nav-item" data-screen="leaderboard">
+      <span class="nav-icon">🏆</span>
+      <span class="nav-label">Рейтинг</span>
+    </button>
+    <button class="bottom-nav-item" data-screen="profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Профиль</span>
+    </button>
+  </nav>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div id="toast-container"></div>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Vocabulary Detail Modal -->
+  <div class="modal-overlay" id="modal-vocab">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📖 Слово</div>
+        <button class="modal-close" onclick="closeModal('modal-vocab')">✕</button>
+      </div>
+      <div id="modal-vocab-content"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="modal-edit-profile">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">✏️ Редактировать профиль</div>
+        <button class="modal-close" onclick="closeModal('modal-edit-profile')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Имя</label>
+        <input type="text" class="form-input" id="modal-edit-name" placeholder="Ваше имя">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Аватар</label>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">
+          <div style="font-size:3rem" id="modal-avatar-display">🦅</div>
+          <span style="color:var(--text3);font-size:0.9rem">Выберите свой аватар:</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="avatar-option" onclick="selectAvatar('🦅')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🦅</button>
+          <button class="avatar-option" onclick="selectAvatar('🐺')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🐺</button>
+          <button class="avatar-option" onclick="selectAvatar('🦁')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🦁</button>
+          <button class="avatar-option" onclick="selectAvatar('🐯')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🐯</button>
+          <button class="avatar-option" onclick="selectAvatar('🦊')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🦊</button>
+          <button class="avatar-option" onclick="selectAvatar('🐻')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🐻</button>
+          <button class="avatar-option" onclick="selectAvatar('🦋')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🦋</button>
+          <button class="avatar-option" onclick="selectAvatar('🌟')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🌟</button>
+          <button class="avatar-option" onclick="selectAvatar('⚡')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">⚡</button>
+          <button class="avatar-option" onclick="selectAvatar('🔥')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🔥</button>
+          <button class="avatar-option" onclick="selectAvatar('🏔️')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🏔️</button>
+          <button class="avatar-option" onclick="selectAvatar('🎯')" style="font-size:1.5rem;background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:8px;cursor:pointer">🎯</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveProfile()">💾 Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="modal-settings">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Настройки</div>
+        <button class="modal-close" onclick="closeModal('modal-settings')">✕</button>
+      </div>
+      <div id="settings-content"></div>
+      <button class="btn btn-primary btn-full" style="margin-top:16px" onclick="closeModal('modal-settings')">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Onboarding Modal -->
+  <div class="modal-overlay" id="modal-onboarding">
+    <div class="modal">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:3rem;margin-bottom:12px">🦅</div>
+        <div style="font-size:1.4rem;font-weight:900;margin-bottom:6px">Добро пожаловать в kazDUO!</div>
+        <div style="color:var(--text3);font-size:0.95rem">Настройте свой профиль для начала обучения</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Как вас зовут?</label>
+        <input type="text" class="form-input" id="onboarding-name" placeholder="Введите ваше имя" maxlength="30">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ежедневная цель</label>
+        <select class="form-select" id="onboarding-goal">
+          <option value="25">Лёгкая · 25 XP / день</option>
+          <option value="50" selected>Обычная · 50 XP / день</option>
+          <option value="100">Серьёзная · 100 XP / день</option>
+          <option value="150">Интенсивная · 150 XP / день</option>
+        </select>
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span>Регулярное обучение по 5-10 минут в день эффективнее редких долгих занятий!</span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="completeOnboarding()">🚀 Начать учиться!</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="script.js"></script>
+<script>
+  // Ensure welcome screen is rendered properly at startup
+  document.addEventListener('DOMContentLoaded', function() {
+    const welcomeEl = document.getElementById('screen-welcome');
+    if (welcomeEl && welcomeEl.innerHTML.trim() === '') {
+      if (typeof renderWelcome === 'function') renderWelcome();
+    }
+  });
+</script>
+</body>
+</html>
